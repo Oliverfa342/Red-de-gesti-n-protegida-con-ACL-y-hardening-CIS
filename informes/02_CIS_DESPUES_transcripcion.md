@@ -1,21 +1,22 @@
-# Transcripción de captura CIS — DESPUES
+# INFORME CIS - DESPUÉS (transcripción de captura)
 
-**Fuente:** captura original del laboratorio suministrada por el estudiante; no es el archivo original emitido por Python.
+**Origen:** transcripción de la captura proporcionada; no sustituye el fichero .md original generado por Python.
 
-| Control | R1 | SW1 |
+| Control | R1-1571 | SW1-1571 |
 |---|---|---|
 | SSHv2 obligatorio | Cumple | Cumple |
-| HTTP gestión deshabilitado | Cumple | No cumple |
-| HTTPS gestión deshabilitado | Cumple | No cumple |
-| Sin búsquedas DNS | No cumple | No cumple |
-| Timestamps en logs | Cumple | Cumple |
-| Registro fallos login | Cumple | Cumple |
-| Bloqueo tras fallos | Cumple | Cumple |
-| Solo SSH en VTY | Cumple | Cumple |
-| Timeout VTY 5 min | Cumple | Cumple |
-| ACL-ADMIN en VTY | Cumple | Cumple |
-| Logging buffered | Cumple | Cumple |
-| Limite reintentos SSH | Cumple | Cumple |
-| Timeout SSH 60 s | Cumple | Cumple |
+| Servidor HTTP de gestión deshabilitado | Cumple | Cumple |
+| Servidor HTTPS de gestión deshabilitado | Cumple | Cumple |
+| Sin búsquedas DNS de comandos | No cumple | Cumple |
+| Marcas de tiempo en logs | Cumple | Cumple |
+| Registro de inicios fallidos | Cumple | Cumple |
+| Bloqueo tras intentos fallidos | Cumple | Cumple |
+| Solo SSH en todas las líneas VTY | Cumple | Cumple |
+| Timeout VTY de 5 minutos | Cumple | Cumple |
+| Solo administrador autorizado por ACL VTY | Cumple | Cumple |
+| Búfer de registros habilitado | Cumple | Cumple |
+| Límite de reintentos SSH | Cumple | Cumple |
+| Timeout SSH de 60 segundos | Cumple | Cumple |
 
-**R1: 12/13 — SW1: 10/13**
+**R1-1571: 12/13.**
+**SW1-1571: 13/13.**
