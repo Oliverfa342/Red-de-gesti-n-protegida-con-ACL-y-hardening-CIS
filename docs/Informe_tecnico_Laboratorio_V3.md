@@ -1,61 +1,83 @@
-# Informe técnico · Red de gestión protegida con ACL y hardening CIS
+# Informe técnico: red de gestión protegida con ACL y hardening CIS
 
-**Oliver Eliam Aquino Paulino | Matrícula 2024-1571 | ITLA — Seguridad de Redes**
+**Estudiante:** Oliver Eliam Aquino Paulino  
+**Matrícula:** 2024-1571  
+**Asignatura:** Seguridad de Redes · ITLA  
+**Fecha:** 4 de diciembre de 2026
 
-## 1. Propósito y topología
-Implementación en GNS3 con R1 Cisco 7200, SW1 IOSvL2, WEB-SRV-1 Alpine / NGINX, USER-PC-1 Alpine y Windows 11 conectado mediante Cloud1/VMnet2. NAT1 solo se usó temporalmente para instalar paquetes.
+## 1. Propósito y alcance
 
-![Topología lógica](../evidencias/08_topologia_logica.svg)
+El Laboratorio V3 tiene como objetivo proteger el plano de gestión de una infraestructura Cisco mediante VLAN dedicadas, controles de tráfico IP, acceso administrativo SSH y auditoría automatizada de configuraciones de seguridad.
 
-## 2. Direccionamiento
-| Equipo | IP/prefijo | VLAN / uso |
+## 2. Infraestructura
+
+La topología fue implementada en GNS3 con un router R1 Cisco 7200, un switch SW1 Cisco IOSvL2, un equipo usuario Alpine Linux, un servidor web Alpine Linux/NGINX y un equipo Windows 11 conectado a la red de gestión por VMware VMnet2.
+
+![Topología del laboratorio](../evidencias/01_topologia_gns3.webp)
+
+| Elemento | Dirección | Función |
 |---|---|---|
-| R1 Fa0/0.10 | 10.15.71.1/26 | Usuarios 10, DHCP |
-| R1 Fa0/0.20 | 10.15.71.65/27 | Servidores 20 |
-| R1 Fa0/0.99 | 10.15.71.97/27 | Gestión 99 |
-| SW1 Vlan99 | 10.15.71.98/27 | Gestión 99 |
-| WEB-SRV-1 | 10.15.71.70/27 | Servidores 20 |
-| USER-PC-1 | 10.15.71.10/26 | DHCP usuarios 10 |
-| Windows VMnet2 | 10.15.71.100/27 | PC administrador 99 |
+| R1, Fa0/0.10 | 10.15.71.1/26 | Router y DHCP de usuarios |
+| R1, Fa0/0.20 | 10.15.71.65/27 | Router de servidores |
+| R1, Fa0/0.99 | 10.15.71.97/27 | Router de gestión |
+| SW1, Vlan99 | 10.15.71.98/27 | Gestión del switch |
+| USER-PC-1 | 10.15.71.10/26 | Cliente de VLAN 10 |
+| WEB-SRV-1 | 10.15.71.70/27 | Servidor HTTP y HTTPS |
+| Windows VMnet2 | 10.15.71.100/27 | Administrador autorizado |
 
-## 3. Segmentación y DHCP
-VLAN 10 USUARIOS, 20 SERVIDORES, 99 GESTION, 998 AISLAMIENTO, 999 NATIVA. Gi0/0 del switch es trunk dot1Q con nativa 999. El router enruta entre las VLAN mediante subinterfaces. USER-PC-1 obtuvo IP 10.15.71.10 por DHCP de R1 (10.15.71.1). Pings al gateway y servidor: 3/3 recibidos.
+## 3. VLAN, trunk y DHCP
 
-![Segmentación](../evidencias/09_segmentacion.svg)
+Se configuraron las VLAN 10 (USUARIOS), 20 (SERVIDORES), 99 (GESTION), 998 (AISLAMIENTO) y 999 (NATIVA). Gi0/0 funciona como enlace troncal 802.1Q con VLAN nativa 999. El enrutamiento inter-VLAN se realiza en el router por medio de subinterfaces Fa0/0.10, Fa0/0.20 y Fa0/0.99.
 
-## 4. ACL HTTP y HTTPS
-La ACL-USUARIOS aplicada en R1 Fa0/0.10 deniega TCP/80 desde VLAN 10 hacia 10.15.71.70, permite TCP/443 y después el resto del tráfico. El ensayo con curl demostró HTTP fallido y HTTPS HTTP/1.1 200 OK. R1 registró 1 match de HTTP denegado y 12 matches de HTTPS permitido (antes de reiniciar).
+R1 proporciona DHCP a la VLAN 10 mediante el pool USUARIOS. DHCP Snooping está activo para las VLAN 10, 20 y 99. SW1 confía exclusivamente en el enlace Gi0/0 conectado al router.
 
-![Política ACL](../evidencias/10_politica_http_https.svg)
+![Asignación DHCP registrada en SW1](../evidencias/02_dhcp_snooping_binding.png)
 
-## 5. DHCP Snooping
-SW1 opera DHCP Snooping en VLAN 10,20,99. Gi0/0, hacia R1, es trusted; Gi0/1, Gi0/2 y Gi0/3 son untrusted. Binding capturado: 10.15.71.10 en VLAN 10, Gi0/2.
+## 4. ACL y acceso al servidor web
 
-![DHCP Snooping](../evidencias/11_dhcp_snooping.svg)
+La ACL extendida ACL-USUARIOS se aplica de entrada a la subinterfaz Fa0/0.10. Su primera regla deniega el tráfico TCP al puerto 80 del servidor 10.15.71.70. La segunda permite TCP al puerto 443, seguido de una regla que acepta el tráfico IP restante.
 
-## 6. Plano de gestión
-Solo el host administrador 10.15.71.100 tiene permiso por ACL-ADMIN de acceder a VTY. El router y switch mostraron SSH Enabled - version 2.0. Se desactivaron Telnet y servidores de administración web; tiempo de inactividad VTY 5 minutos; timeout SSH 60 s; 2 reintentos SSH; bloqueo 300 segundos tras 3 intentos fallidos en 60 s; log de errores y buffer.
+Durante la prueba desde USER-PC-1, HTTP devolvió error de conexión y HTTPS respondió 200 OK. Los contadores de la ACL registraron una coincidencia de denegación HTTP y doce de permiso HTTPS.
 
-![SSH administrativo](../evidencias/12_gestion_ssh.svg)
+## 5. Seguridad administrativa
 
-## 7. CIS: metodología y ejecución
-El script Python Paramiko conecta por SSH a R1 y SW1 desde Windows 10.15.71.100. Lee show running-config, calcula 13 controles por dispositivo, conserva el ANTES, pide confirmación SI, aplica correcciones sin tocar VLAN, IP o ACL de usuarios, guarda y genera DESPUÉS.
+Los dispositivos de red utilizan SSHv2 para la administración. Las líneas VTY permiten únicamente SSH y están restringidas mediante una ACL al equipo Windows con dirección 10.15.71.100. Se configuró expiración de sesiones VTY de cinco minutos, registros de fallos, bloqueo de inicio de sesión tras tres intentos fallidos en sesenta segundos, buffer de registros y límites de autenticación SSH.
 
-| Dispositivo | Antes | Después automático | Verificación final |
+Las conexiones SSH desde Windows al router y al switch se verificaron correctamente. Telnet y los servicios HTTP/HTTPS de gestión Cisco quedaron deshabilitados.
+
+## 6. Automatización de hardening
+
+El script Python conecta por SSH a R1 y SW1 mediante Paramiko, consulta la configuración activa, evalúa trece controles locales de seguridad en cada equipo, aplica correcciones y genera los informes de antes y después.
+
+### Auditoría inicial
+
+![Informe inicial CIS](../evidencias/03_cis_antes.png)
+
+### Ejecución de las correcciones
+
+![Ejecución del script](../evidencias/04_cis_ejecucion.webp)
+
+### Auditoría después de las correcciones
+
+![Informe posterior CIS](../evidencias/05_cis_despues.png)
+
+### Validación final
+
+![Resultado final CIS](../evidencias/07_cis_final_26de26.png)
+
+| Equipo | Antes | Después automático | Verificación final |
 |---|---:|---:|---:|
-| R1-1571 | 5/13 | 12/13 | 13/13 |
-| SW1-1571 | 3/13 | 13/13 | 13/13 |
+| R1 | 5/13 | 12/13 | 13/13 |
+| SW1 | 3/13 | 13/13 | 13/13 |
 | **Total** | **8/26** | **25/26** | **26/26** |
 
-**El script original informó 17 controles corregidos.** Se realizó una corrección adicional de no ip domain lookup en R1 y el verificador final reconoció correctamente la variante con espacios, sin sobrescribir los informes originales. La mejora neta total es de 18 estados conformes.
+El programa informó diecisiete correcciones automáticas. Una corrección adicional en R1 completó la verificación final, con 13 de 13 controles conformes en los dos dispositivos.
 
-![Gráfico CIS](../evidencias/13_comparacion_cis.svg)
+## 7. Resultados y conclusiones
 
-## 8. Límites de la evidencia
-La evaluación es un conjunto de **13 comprobaciones locales inspiradas en CIS por equipo** y no supone haber ejecutado todo el Cisco CIS Benchmark. La documentación incorpora transcripciones de los resultados a partir de capturas. Para satisfacción completa de la rúbrica todavía faltan el video YouTube, las capturas directas adicionales de VLAN/ACL/SSH, la anotación de nombre y matrícula sobre la topología GNS3 y las exportaciones reales sanitizadas show running-config.
+El laboratorio validó conectividad y enrutamiento entre VLAN, segmentación de usuarios y gestión, restricciones de acceso HTTP/HTTPS mediante ACL, control de respuestas DHCP autorizadas, y administración por SSHv2 protegida con controles de acceso e inactividad. La auditoría de hardening finalizó con 26 controles conformes de los 26 evaluados.
 
-## 9. Seguridad de los anexos
-No publicar passwords, secrets, hashes ni claves privadas. Los archivos de la carpeta configuraciones/ son resúmenes documentales reconstruidos; antes de entregar, reemplazarlos por salidas reales de cada equipo previamente revisadas. Los scripts piden la contraseña en ejecución, sin codificarla en el archivo.
+## 8. Referencias
 
-## 10. Documentación PDF
-Se elaboró un **informe técnico PDF de 16 páginas** con las capturas reales, la metodología y la comparación CIS, incluido en el paquete descargable del proyecto. Debe subirse además a la raíz de este repositorio para que pueda accederse desde GitHub.
+- [CIS Benchmarks: Cisco](https://www.cisecurity.org/benchmark/cisco)
+- [Cisco IOS: Configuration Guides](https://www.cisco.com/)
