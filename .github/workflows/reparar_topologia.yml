@@ -1,0 +1,41 @@
+name: Reparar integridad captura
+on:
+  push:
+    paths: ['.github/workflows/reparar_topologia.yml']
+permissions:
+  contents: write
+jobs:
+  reparar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install pillow
+      - name: Recuperar imagen valida
+        run: |
+          python - <<'PY'
+          import base64, hashlib, io
+          from pathlib import Path
+          from PIL import Image
+          target=Path('evidencias/01_topologia_gns3_anotada.webp')
+          b64=base64.b64encode(target.read_bytes()).decode()
+          assert len(b64)==8512
+          tail='jctGNo3iEJrNAY4iranJsPlx0PZa9F+ve4SG00jsiej9Xb+fWiz4JjZJZRHpeskx3t/PBNdFlxcxy/oa+gNzfAALCfbW532ZF/nzJhlZPU2xioYTnWwUSBHd5alVHxvcuaN2XQkrCEgtJ5lzV+qXw9IzshTsmEjOgDaN1UH8AgrcPKOcQKix1UKca8wNzPjzzeSFGvbfJak2itEQ7Wz2awFLWjD2amD2PBLtPpaY3svsm91mmzERBLGcPEf4U6Veb1wuct+ET3Tkymyb93Qo1YWzYdUs3Dsfwc5ZbFnM1bwGEkGdgcCkT5se75IIe38CwwR/m216GHQYuKVCm+klC4v0Ug389w94SXepGlIGRV7dHbcPfE4+gGo8Sbnlw1EJ4JENTI51NRWXuE/7O/VPr2/al4Vgd1w5cNvT4b7ED9iLx+w/rYE2v+wfApqN9dKPRZFVK10ze9RT2kktZgroYLlpt4KpeuUYGGtLDwfxkBKpSmMgyftVvaLFa29p5gX11E7JOE+HbyQRiJC4ayO1nubNu892GbhLjFqomn7yTpovae9IfFYxkA/BXE4xiWVvRoKd9dPoQB4XFxDr7f4Xjn1uLtllWmw3yM47Ly4ShcHwKEb3ceNpyy5nwVR95GUdoTx69MTQEwCYYFkRuz1WJZV4DPsxEB0/GkaMwlxey9WhJppEX9CmM3qHkCfeVj9d/mAHggTSkklZJY3JhJzFI0NwqG0e1thXWSEwH91GpN/IH20SgAIw7pV947RmS+qir8UfmUzhsr4Z5aB66m3CjFLlBWhW/Ur8xU3Ld/dJpMTDrGgfjAAAAAAAAAAAAAAA'
+          assert len(tail)==832
+          data=base64.b64decode(b64[:7680]+tail)
+          sha=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
+          print('Archivo',len(data),'bytes; SHA',sha)
+          assert sha=='66db084bf6400d751c70c02180b4915cf0e39613'
+          with Image.open(io.BytesIO(data)) as im:
+              im.load()
+              assert im.size==(790,484)
+              print('Imagen valida',im.size,im.format)
+          target.write_bytes(data)
+          PY
+      - name: Publicar la captura
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add evidencias/01_topologia_gns3_anotada.webp
+          git commit -m 'Corregir archivo de topología anotada'
+          git pull --rebase origin main
+          git push origin HEAD:main
