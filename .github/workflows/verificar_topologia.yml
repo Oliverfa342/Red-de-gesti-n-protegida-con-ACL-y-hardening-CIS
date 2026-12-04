@@ -1,0 +1,22 @@
+name: Verificar captura topologia
+on:
+  push:
+    paths:
+      - '.github/workflows/verificar_topologia.yml'
+  workflow_dispatch:
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install pillow
+      - name: Validar imagen publicada
+        run: |
+          python - <<'PY'
+          from PIL import Image
+          path = "evidencias/01_topologia_gns3_anotada.webp"
+          with Image.open(path) as im:
+              im.load()
+              print("Imagen valida:", im.size, im.format)
+              assert im.size == (790, 484)
+          PY
