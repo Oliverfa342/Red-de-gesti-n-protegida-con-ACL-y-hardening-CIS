@@ -12,7 +12,7 @@ El script informó 17 controles corregidos automáticamente. La verificación fi
 
 ![Informe inicial](../evidencias/03_cis_antes.png)
 
-![Aplicación](../evidencias/04_cis_ejecucion.webp)
+![Aplicación](../evidencias/04_cis_ejecucion.png)
 
 ![Informe posterior](../evidencias/05_cis_despues.png)
 
