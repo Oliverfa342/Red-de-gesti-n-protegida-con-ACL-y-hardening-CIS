@@ -15,7 +15,7 @@ Se implementó una red segmentada en GNS3 para proteger el acceso a los equipos 
 
 ### Topología real en GNS3
 
-![Topología GNS3 del laboratorio](evidencias/01_topologia_gns3.webp)
+![Topología GNS3 del laboratorio](evidencias/01_topologia_gns3.png)
 
 | Enlace | Función |
 |---|---|
@@ -92,7 +92,7 @@ Se ejecutó un programa Python con Paramiko para comprobar 13 controles de harde
 
 ### Aplicación del hardening
 
-![Ejecución del script de auditoría y corrección](evidencias/04_cis_ejecucion.webp)
+![Ejecución del script de auditoría y corrección](evidencias/04_cis_ejecucion.png)
 
 El script registró **17 controles corregidos automáticamente** entre los dos dispositivos.
 
@@ -102,7 +102,7 @@ El script registró **17 controles corregidos automáticamente** entre los dos d
 
 ### Verificación final
 
-![Comprobación final desde PowerShell](evidencias/06_cis_verificacion_consola.webp)
+![Comprobación final desde PowerShell](evidencias/06_cis_verificacion_consola.png)
 
 ![Informe CIS final con 26 controles conformes](evidencias/07_cis_final_26de26.png)
 
