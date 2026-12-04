@@ -15,7 +15,7 @@ Se implementó una red segmentada en GNS3 para proteger el acceso a los equipos 
 
 ### Topología real en GNS3
 
-![Topología GNS3 del laboratorio](evidencias/01_topologia_gns3.png)
+![Topología GNS3 del laboratorio](evidencias/01_topologia_gns3_anotada.webp)
 
 | Enlace | Función |
 |---|---|
