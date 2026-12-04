@@ -1,0 +1,15 @@
+# Evitar subir secretos, respaldos privados y archivos generados locales
+*.pem
+*.key
+*.p12
+*.pfx
+*.kdbx
+*ORIGINAL_PRIVADO*
+*RESPALDO_PRIVADO*
+respaldos_privados_NO_SUBIR/
+__pycache__/
+*.pyc
+.env
+*.bak
+*.swp
+*.tmp
