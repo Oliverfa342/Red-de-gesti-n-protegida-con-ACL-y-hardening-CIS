@@ -13,7 +13,7 @@ El Laboratorio V3 tiene como objetivo proteger el plano de gestión de una infra
 
 La topología fue implementada en GNS3 con un router R1 Cisco 7200, un switch SW1 Cisco IOSvL2, un equipo usuario Alpine Linux, un servidor web Alpine Linux/NGINX y un equipo Windows 11 conectado a la red de gestión por VMware VMnet2.
 
-![Topología del laboratorio](../evidencias/01_topologia_gns3.webp)
+![Topología del laboratorio](../evidencias/01_topologia_gns3.png)
 
 | Elemento | Dirección | Función |
 |---|---|---|
@@ -55,7 +55,7 @@ El script Python conecta por SSH a R1 y SW1 mediante Paramiko, consulta la confi
 
 ### Ejecución de las correcciones
 
-![Ejecución del script](../evidencias/04_cis_ejecucion.webp)
+![Ejecución del script](../evidencias/04_cis_ejecucion.png)
 
 ### Auditoría después de las correcciones
 
