@@ -131,6 +131,7 @@ Los 13 controles por equipo corresponden al conjunto de verificaciones de harden
 
 **Documentación y resultados**
 
+- [Documentación completa en PDF — Laboratorio V3](Documentacion_Red_Gestion_ACL_Hardening_CIS_Oliver_Eliam_Aquino_Paulino.pdf)
 - [Informe técnico](docs/Informe_tecnico_Laboratorio_V3.md)
 - [Comandos de verificación](docs/Comandos_de_verificacion.md)
 - [Resumen CIS](informes/Resumen_CIS.md)
