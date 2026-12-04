@@ -1,6 +1,6 @@
 # Red de gestión protegida con ACL y hardening CIS — ITLA
 
-**VIDEO EN YOUTUBE: PENDIENTE DE PUBLICAR.** El enlace se colocará aquí, al comienzo del README, cuando esté disponible.
+**Video demostrativo en YouTube:** [Ver demostración del Laboratorio V3](https://youtu.be/3vNGxVOcD8Y)
 
 **Estudiante:** Oliver Eliam Aquino Paulino  
 **Matrícula:** 2024-1571  
@@ -80,6 +80,7 @@ El script ejecutado anunció **17 controles corregidos automáticamente**. Se re
 **Pendientes para la versión definitiva:** reemplazar los archivos de configuraciones por las salidas reales y sanitizadas de **show running-config**, subir las capturas reales del PDF, y agregar el PDF final a la raíz. No se reutilizaron configuraciones del repositorio anterior de FortiGate.
 
 ## 9. Video y entrega
-El profesor exige **video en YouTube de máximo 10 minutos**, con fecha y hora, cara, voz y pruebas en vivo de cada objetivo. El archivo **OliverEliamAquinoPaulino_20241571_PF.txt** debe incluir en líneas separadas este repositorio y la URL real del video (pendiente).
+El profesor exige **video en YouTube de máximo 10 minutos**, con fecha y hora, cara, voz y pruebas en vivo de cada objetivo. El archivo **[OliverEliamAquinoPaulino_20241571_PF.txt](OliverEliamAquinoPaulino_20241571_PF.txt)** incluye en líneas separadas este repositorio y el enlace real del video.
 
-**Repositorio:** https://github.com/Oliverfa342/Red-de-gesti-n-protegida-con-ACL-y-hardening-CIS
+**Repositorio:** https://github.com/Oliverfa342/Red-de-gesti-n-protegida-con-ACL-y-hardening-CIS  
+**Video:** https://youtu.be/3vNGxVOcD8Y
