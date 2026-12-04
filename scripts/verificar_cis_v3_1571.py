@@ -163,7 +163,7 @@ def markdown_report(title, audits: dict, issues=None):
         for name, messages in issues.items():
             if messages:
                 lines.append(f"### {name}")
-                lines.extend(f"- \`{m}\`" for m in messages)
+                lines.extend(f"- `{m}`" for m in messages)
     return "\n".join(lines) + "\n"
 
 
