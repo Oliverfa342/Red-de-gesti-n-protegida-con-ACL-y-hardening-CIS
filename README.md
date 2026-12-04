@@ -71,9 +71,12 @@ El script ejecutado anunció **17 controles corregidos automáticamente**. Se re
 - [R1 — resumen documental sanitizado](configuraciones/R1-1571_resumen_sanitizado.cfg)
 - [SW1 — resumen documental sanitizado](configuraciones/SW1-1571_resumen_sanitizado.cfg)
 - [Control de evidencias y pendientes](docs/Registro_evidencias_y_pendientes.md)
+- [Script de auditoría y aplicación original](scripts/cis_v3_1571_compatible.py)
+- [Verificador final de solo lectura](scripts/verificar_cis_v3_1571.py)
 - [Dependencias Python](scripts/requirements.txt)
+- [Informe técnico detallado](docs/Informe_tecnico_Laboratorio_V3.md)
 
-**Pendientes para la versión definitiva:** subir a scripts/ el código exacto de los dos scripts ejecutados; reemplazar los archivos de configuraciones por las salidas reales y sanitizadas de **show running-config**, subir las capturas reales del PDF, y agregar el PDF final a la raíz. No se reutilizaron configuraciones del repositorio anterior de FortiGate.
+**Pendientes para la versión definitiva:** reemplazar los archivos de configuraciones por las salidas reales y sanitizadas de **show running-config**, subir las capturas reales del PDF, y agregar el PDF final a la raíz. No se reutilizaron configuraciones del repositorio anterior de FortiGate.
 
 ## 9. Video y entrega
 El profesor exige **video en YouTube de máximo 10 minutos**, con fecha y hora, cara, voz y pruebas en vivo de cada objetivo. El archivo **OliverEliamAquinoPaulino_20241571_PF.txt** debe incluir en líneas separadas este repositorio y la URL real del video (pendiente).
