@@ -71,6 +71,7 @@ El script ejecutado anunció **17 controles corregidos automáticamente**. Se re
 - [R1 — resumen documental sanitizado](configuraciones/R1-1571_resumen_sanitizado.cfg)
 - [SW1 — resumen documental sanitizado](configuraciones/SW1-1571_resumen_sanitizado.cfg)
 - [Control de evidencias y pendientes](docs/Registro_evidencias_y_pendientes.md)
+- [Comandos de verificación por dispositivo](docs/Comandos_de_verificacion.md)
 - [Script de auditoría y aplicación original](scripts/cis_v3_1571_compatible.py)
 - [Verificador final de solo lectura](scripts/verificar_cis_v3_1571.py)
 - [Dependencias Python](scripts/requirements.txt)
